@@ -1,0 +1,20 @@
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+
+  application:
+    name: campusnavigator
+
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/campusnavigator}
+      auto-index-creation: true
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000}
